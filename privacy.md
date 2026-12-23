@@ -8,12 +8,12 @@ permalink: /privacy/
 
 <p class="meta">Last updated {{ site.policy_updated }}</p>
 
-{{ site.app_name }} is made by an independent developer ("we"). The app has no accounts, no advertising, no analytics and no third-party tracking code, and we don't run servers of our own. It stores your household's records in Apple's iCloud using CloudKit. This page explains what that means in practice.
+{{ site.app_name }} is made by an independent developer ("we"). The app has no accounts, no advertising, no analytics and no third-party tracking code, and we don't run servers of our own. It stores your household's records in Apple's iCloud using CloudKit. We don't collect any personal data. This page explains what that means in practice.
 
 ## The short version
 
 - Your pets, medications, dose history, seizure log, videos and vet contacts are stored in **your household's iCloud** (the account of whoever set up the household) and shared only with the people they invite. We can't see them.
-- When someone logs a dose, the app saves a **small dose notice** in the app's shared iCloud area so the rest of your household gets a notification. It contains the first name you entered, the medication and amount, and the time. This is the only data we could technically access.
+- When someone logs a dose, the app saves a small **encrypted** dose notice in the app's shared iCloud area so the rest of your household gets a notification. Only your household's phones can read it, and it's deleted within about an hour.
 - Calendar access is optional. Your events never leave your phone. Only "busy at a dose time" is shared with your household.
 - We don't sell data, share it with advertisers, or use it to track you.
 
@@ -32,18 +32,17 @@ Only the owner and invited members can read this data. It is protected by Apple'
 
 A copy is also kept on each member's iPhone so the app works offline.
 
-## Dose notices (the only data we can access)
+## Dose notices
 
-iOS can only send a notification to every household member, even when the app is closed, if the dose is posted to an area of iCloud that belongs to the app rather than to the owner. So each time someone logs a dose, the app also saves a dose notice in the app's public CloudKit database. A notice contains:
+iOS can only send a notification to every household member, even when the app is closed, if the dose is posted to an area of iCloud that belongs to the app rather than to the owner. So each time someone logs a dose, the app also saves a small dose notice in the app's public CloudKit database.
 
-- the first name or nickname of the person who gave the dose, as they typed it in the app;
-- the medication name and amount (for example "Levetiracetam 500 mg") and whether it was given or skipped;
-- the time it was logged;
-- an app-specific ID for that person, provided by iCloud, and a household code that is a one-way hash of the owner's iCloud ID.
+The notice is encrypted on the phone with a secret that only your household's phones have. It's kept in your household's iCloud data, never anywhere we can read. The name, medication, amount, status and time inside it can only be read by your household's phones. We can't read them, and neither can anyone else. The code it's filed under is also made from that secret, so it reveals nothing about your household. When someone is removed from the household, the app makes a new secret once everyone else's phone has caught up.
 
-Notices contain no pet details, seizure data, videos, email addresses or phone numbers. Other apps can't read them, and they can only be found by someone who already knows your household code. That code is known only to your household's phones. When someone is removed from the household, the app switches to a new code once everyone else's phone has caught up. As the developer, we could see these notices in Apple's CloudKit dashboard; we don't look at them or use them for anything other than delivering the notification. Settings › Notifications also has a "test" button that posts the same kind of notice.
+The notification first arrives saying only "Dose logged". Your phone then decrypts the notice and shows who gave which dose. If it can't, for example just after a restart before you've unlocked it, you still get the notification with the shorter text.
 
-Each phone deletes the dose notices it created once they are 7 days old. You can also ask us to delete your household's notices sooner (see Contact below).
+Each phone deletes the notices it created about an hour after sending them. While a notice exists, Apple's iCloud records which iCloud account created it, as it does for any iCloud data. That record is in a form specific to this app, which tells us nothing about who you are. Settings › Notifications also has a "test" button that posts the same kind of notice.
+
+If someone in your household still has a version of the app from before encryption (only possible for early testers), notices are also sent readable to that person's phone until they update.
 
 ## Calendar
 
@@ -65,13 +64,14 @@ If you export a vet report or share a video, it goes wherever you send it (for e
 
 - No accounts and no sign-in beyond the iCloud account already on your iPhone.
 - No analytics, advertising or tracking SDKs, and no data sold or shared with third parties.
+- We don't collect any personal data: everything the app stores is in your own iCloud or encrypted so that only your household can read it.
 - No location, contacts or health data from Apple Health is read.
 
 Apple may give us anonymous crash reports and usage statistics if you have chosen to share them with app developers in iOS Settings. That is controlled by Apple and by you.
 
 ## Keeping and deleting your data
 
-Your household's data stays in the owner's iCloud until it is deleted. Deleting a pet or a seizure record in the app deletes it for everyone in the household. Deleting the app from a phone removes the copy on that phone but not the iCloud data. To remove the iCloud data, the owner can delete the app's data in iOS Settings › [your name] › iCloud › Manage Storage. Signing out of iCloud clears the household data from that phone. Dose notices are deleted automatically after 7 days, or sooner if you contact us.
+Your household's data stays in the owner's iCloud until it is deleted. Deleting a pet or a seizure record in the app deletes it for everyone in the household. Deleting the app from a phone removes the copy on that phone but not the iCloud data. To remove the iCloud data, the owner can delete the app's data in iOS Settings › [your name] › iCloud › Manage Storage. Signing out of iCloud clears the household data from that phone. Dose notices are deleted automatically about an hour after they're sent.
 
 ## Children
 
