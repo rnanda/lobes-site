@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.app_name }}</title>
+<title>{% if page.title and page.title != site.app_name %}{{ page.title }} · {% endif %}{{ site.app_name }}</title>
 <meta name="description" content="{{ site.app_name }}: dose reminders and seizure log for pets.">
 <style>
   :root { --cream:#F6F0E3; --card:#FFFDF8; --forest:#1F4D3A; --ink:#22261F; --muted:#5D6258; --rule:#E2DACA; }

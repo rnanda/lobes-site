@@ -1,5 +1,6 @@
 ---
 layout: default
+title: Lobes
 ---
 
 # {{ site.app_name }}
