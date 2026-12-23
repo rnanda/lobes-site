@@ -1,0 +1,9 @@
+# Change these two lines and every page updates.
+app_name: "Lobes"
+contact_email: "lobes@rachit.co"
+policy_updated: "December 22, 2026"
+
+title: "Lobes"
+markdown: kramdown
+exclude: [README.md]
+baseurl: "/lobes-site"   # repo name; use "" with a custom domain
