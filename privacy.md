@@ -42,7 +42,7 @@ The notification first arrives saying only "Dose logged". Your phone then decryp
 
 Each phone deletes the notices it created about an hour after sending them. While a notice exists, Apple's iCloud records which iCloud account created it, as it does for any iCloud data. That record is in a form specific to this app, which tells us nothing about who you are. Settings › Notifications also has a "test" button that posts the same kind of notice.
 
-If someone in your household still has a version of the app from before encryption (only possible for early testers), notices are also sent readable to that person's phone until they update.
+In the few seconds after someone joins, before their phone has the secret, their phone gets a notice that says only "Someone logged a dose", with no name, medication or time. If someone in your household still has a version of the app from before encryption (only possible for early testers), notices are also sent readable to that person's phone until they update.
 
 ## Calendar
 
